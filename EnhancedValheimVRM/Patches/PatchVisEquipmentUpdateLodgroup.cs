@@ -55,6 +55,8 @@ namespace EnhancedValheimVRM
                     EquipmentTransformReference.Get(helmet.transform)
                         .SetPositionOffset(settings.HelmetOffset, settings.PlayerVrmScale);
                     EquipmentTransformReference.Get(helmet.transform)
+                        .SetRotationOffset(settings.HelmetRotation);
+                    EquipmentTransformReference.Get(helmet.transform)
                         .SetScale(settings.PlayerVrmScale, settings.HelmetScale);
                 }
             }

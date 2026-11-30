@@ -33,10 +33,11 @@ WeaponScale=1.0
 #KnifeSkollAndHatiLeftHandPos=<0, 0.01, 0>
 #KnifeSkollAndHatiRightHandRot=<0, 0, 15>
 
-# Vanilla helmet visibility and additional scale/position adjustment.
+# Vanilla helmet visibility and additional scale/position/rotation adjustment.
 HelmetVisible=false
 HelmetScale=<1, 1, 1>
 HelmetOffset=<0, 0, 0>
+HelmetRotation=<0, 0, 0>
 # Vanilla armor visibility.
 ChestVisible=false
 ShouldersVisible=false

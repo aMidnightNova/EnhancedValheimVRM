@@ -29,6 +29,7 @@ namespace EnhancedValheimVRM
         public bool HelmetVisible = false;
         public Vector3 HelmetScale = Vector3.one;
         public Vector3 HelmetOffset = Vector3.zero;
+        public Vector3 HelmetRotation = Vector3.zero;
 
         public bool ChestVisible = false;
         public bool ShouldersVisible = false;
