@@ -43,7 +43,7 @@ settings_Example.txt.example has everything with comments, but the short version
 - weapon lines, see the next section.
 - SittingOnChairOffset \
   seated offset: X right, Y up, Z forward. Scales with avatar height.
-- HelmetVisible, HelmetScale, HelmetOffset \
+- HelmetVisible, HelmetScale, HelmetOffset, HelmetRotation \
   vanilla helmet on or off and where it sits.
 - ChestVisible, ShouldersVisible, UtilityVisible, LegsVisible \
   show the vanilla armor on top of the vrm. off by default because it usually looks wrong.
