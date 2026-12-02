@@ -308,7 +308,7 @@ namespace EnhancedValheimVRM
         }
 
         // rebinds a rigged weapon to its own skeleton, then parents its hands to the avatars hand sockets and
-        // its forearms to the avatars forearms.
+        // its arms to the avatars arms.
         private void MoveRigOntoAvatar(GameObject rig)
         {
             var body = _visEquipment != null ? _visEquipment.m_bodyModel : null;
@@ -348,8 +348,20 @@ namespace EnhancedValheimVRM
             // forearms first, the hands are their children in the weapons skeleton
             var turn = _vrmGo.transform.rotation *
                 Quaternion.Inverse(_playerAnimator.transform.rotation * _visualRotationOffset);
-            MoveForearm(own, pieces, turn, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, "LeftForeArm");
-            MoveForearm(own, pieces, turn, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, "RightForeArm");
+            MoveForearm(own,
+                pieces,
+                turn,
+                HumanBodyBones.LeftUpperArm,
+                HumanBodyBones.LeftLowerArm,
+                HumanBodyBones.LeftHand,
+                "LeftForeArm");
+            MoveForearm(own,
+                pieces,
+                turn,
+                HumanBodyBones.RightUpperArm,
+                HumanBodyBones.RightLowerArm,
+                HumanBodyBones.RightHand,
+                "RightForeArm");
             MoveHand(own, pieces, _playerLeftHandTransform, _visEquipment.m_leftHand, "LeftHand");
             MoveHand(own, pieces, _playerRightHandTransform, _visEquipment.m_rightHand, "RightHand");
         }
@@ -358,6 +370,7 @@ namespace EnhancedValheimVRM
         private void MoveForearm(Dictionary<string, Transform> own,
             RiggedItemPieces pieces,
             Quaternion turn,
+            HumanBodyBones upper,
             HumanBodyBones bone,
             HumanBodyBones hand,
             string part)
@@ -385,7 +398,35 @@ namespace EnhancedValheimVRM
                 rotation = turned;
             }
 
+            MoveUpperArm(own, pieces, turn, upper, player, avatar, piece, position);
             piece.SetPositionAndRotation(position, rotation);
+            piece.SetParent(avatar, true);
+            if (!pieces.Moved.Contains(piece)) pieces.Moved.Add(piece);
+        }
+
+        // the bjorn claws have some skin on the upper arm by the elbow. if that bone stays on the weapon it never moves
+        // and pulls the skin off the elbow, so it gets moved onto the avatars upper arm and lined up with the forearm
+        private void MoveUpperArm(Dictionary<string, Transform> own,
+            RiggedItemPieces pieces,
+            Quaternion turn,
+            HumanBodyBones bone,
+            Transform playerElbow,
+            Transform avatarElbow,
+            Transform forearm,
+            Vector3 elbow)
+        {
+            var player = BoneLookup.Get(_playerAnimator, bone);
+            var avatar = BoneLookup.Get(_vrmGoAnimator, bone);
+            if (player == null || avatar == null || !own.TryGetValue(player.name, out var piece) ||
+                forearm.parent != piece)
+                return;
+            var rotation = turn * player.rotation;
+            var vanillaArm = turn * (playerElbow.position - player.position);
+            var avatarArm = avatarElbow.position - avatar.position;
+            if (vanillaArm.sqrMagnitude > 1e-8f && avatarArm.sqrMagnitude > 1e-8f)
+                rotation = Quaternion.FromToRotation(vanillaArm, avatarArm) * rotation;
+            piece.rotation = rotation;
+            piece.position += elbow - forearm.position;
             piece.SetParent(avatar, true);
             if (!pieces.Moved.Contains(piece)) pieces.Moved.Add(piece);
         }

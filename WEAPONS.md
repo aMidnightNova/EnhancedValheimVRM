@@ -42,12 +42,14 @@ FW_ShieldBlackmetalTower, ShieldBanded, ShieldBlackmetal, ShieldBlackmetalTower,
 PickaxeAntler, PickaxeBlackMetal, PickaxeBronze, PickaxeIron, PickaxeStone
 
 ### Tool
-Cultivator, Feaster, Hammer_0, Hoe
+Cultivator, Feaster, Hammer, Hoe
+
+The forge hammer is `aniattach_forge_hammer`. It isnt a player item, so only a line with its name will move it, e.g. `ToolHandPos=aniattach_forge_hammer,<0, 0, 0>`.
 
 ### Torch
-Lantern, Lantern_DN, Sparkler_0, Torch, TorchMist
+Lantern, Lantern_DN, Sparkler, Torch, TorchMist
 
 ### Rigged
-These come with their own hand rig, so the lines above do nothing for them. Each piece gets its own line instead, e.g. `KnifeSkollAndHatiLeftHandPos=<0, 0.01, 0>`, using LeftHand, RightHand, LeftForeArm or RightForeArm. Only the Knucklechains (FistGold ones) have forearm pieces.
+These come with their own hand rig, so the lines above do nothing for them. Each piece gets its own line instead, e.g. `KnifeSkollAndHatiLeftHandPos=<0, 0.01, 0>`, using LeftHand, RightHand, LeftForeArm or RightForeArm. Only the Knucklechains (FistGold ones) and the Bjorn claws (FistBjornClaw, FistBjornUndeadClaw) have forearm pieces.
 
 AxeBerzerkr, AxeBerzerkrBlood, AxeBerzerkrLightning, AxeBerzerkrNature, AxeEarly, FW_KnifeSkollAndHati, FistBjornClaw, FistBjornUndeadClaw, FistFenrirClaw, FistGold, FistGold_BloodLightning, FistGold_FrostFire, KnifeSkollAndHati, SP_KnifeSkollAndHati

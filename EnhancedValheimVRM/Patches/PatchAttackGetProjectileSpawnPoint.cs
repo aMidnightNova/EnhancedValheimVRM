@@ -12,7 +12,7 @@ namespace EnhancedValheimVRM
         {
             if (!(___m_character is Player player)) return;
             var settings = player.GetVrmInstance()?.GetSettings();
-            if (settings == null) return;
+            if (settings == null || !settings.ScaleProjectileSpawn) return;
             var root = player.transform;
             var local = root.InverseTransformPoint(spawnPoint);
             local.x *= settings.PlayerVrmScale;

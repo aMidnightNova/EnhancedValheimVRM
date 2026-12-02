@@ -23,11 +23,13 @@ WeaponScale=1.0
 # Per weapon class, added on top of the slot values above. Plain = stowed on the back,
 # add Hand for held. Put a prefab name in front to hit one weapon only; that line
 # replaces its class line. Classes: Bow Crossbow Sword Knife Club Axe Spear Polearm
-# Staff Shield Tool Pickaxe Torch Fist (Mace=Club, Atgeir=Polearm, Hammer=Tool)
+# Staff Shield Tool Pickaxe Torch Fist (Mace=Club, Atgeir=Polearm)
 #BowPos=<0, 0.02, 0>
 #BowPos=BowDraugrFang,<0, 0.03, 0>
 #KnifeRot=<0, 0, 15>
 #SwordHandPos=<0, -0.01, 0>
+# the forge hammer isnt a player item, only a line with its name in front will move it
+#ToolHandPos=aniattach_forge_hammer,<0, 0, 0>
 # rigged weapons (Skoll and Hati, Berserkir axes, fists) ignore the lines above. each piece gets its own,
 # item name then LeftHand RightHand LeftForeArm or RightForeArm, then Pos or Rot. Rot spins it where its held.
 #KnifeSkollAndHatiLeftHandPos=<0, 0.01, 0>
@@ -80,5 +82,7 @@ SpringBoneMaxAngle=0
 
 # Gameplay interaction distance multiplier; weapon attack range is unchanged.
 InteractionDistanceScale=1.0
+# true changes where arrows and staff shots come out to match your avatars height, false shoots from the normal height
+ScaleProjectileSpawn=true
 # Permit this character's bundle and sharing key to be supplied to other game players.
 AllowShare=true

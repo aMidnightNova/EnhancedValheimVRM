@@ -85,18 +85,28 @@ namespace EnhancedValheimVRM
             VrmSettings settings)
         {
             if (!equipment.TryGetField<VisEquipment, GameObject>(field + "Instance", out var item)) return;
-            var name = equipment.GetEquippedItemName(field);
+            PlaceHandItem(item.transform, equipment.GetEquippedItemName(field), offset, rotation, settings);
+        }
+
+        // used for anything held in a hand, weapons and the forge hammer. the hand offset and its own line get
+        // added together, then its scaled to the avatar
+        internal static void PlaceHandItem(Transform item,
+            string name,
+            Vector3 offset,
+            Vector3 rotation,
+            VrmSettings settings)
+        {
             if (settings.TryGetItemAdjustment(name, GameItem.ClassOf(name), true, out var itemPos, out var itemRot))
             {
                 offset += itemPos;
                 rotation += itemRot;
             }
 
-            var reference = EquipmentTransformReference.Get(item.transform);
+            var reference = EquipmentTransformReference.Get(item);
             reference.SetRotationOffset(rotation);
             reference.SetPositionOffset(offset, settings.PlayerVrmScale);
             reference.SetScale(settings.PlayerVrmScale * settings.GetWeaponScale(name));
-            RebuildJoints(item.transform);
+            RebuildJoints(item);
         }
 
         private static void SetBack(VisEquipment equipment, string field, bool right, VrmSettings settings)

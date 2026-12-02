@@ -1,12 +1,19 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // builds the shader bundle EnhancedValheimVRM loads as UniVRM.shaders, from the UniVRM packages in this project.
-// shaders are compiled for the graphics apis set for Windows in the player settings (Direct3D11 + Vulkan)
+// the shaders get built for Direct3D11 for windows and proton, plus Vulkan and OpenGL Core for native linux
 public static class BuildUniVrmShaders
 {
     private const string Output = "ShaderBundle";
+    private const BuildTarget Target = BuildTarget.StandaloneWindows64;
+
+    private static readonly GraphicsDeviceType[] GraphicsApis =
+    {
+        GraphicsDeviceType.Direct3D11, GraphicsDeviceType.Vulkan, GraphicsDeviceType.OpenGLCore
+    };
 
     [MenuItem("Tools/Build UniVRM shader bundle")]
     public static void Build()
@@ -25,10 +32,26 @@ public static class BuildUniVrmShaders
                 "Packages/com.vrmc.gltf/Resources/UniGLTF/StandardMapImporter.shader"
             }
         };
-        var manifest = BuildPipeline.BuildAssetBundles(Output,
-            new[] { bundle },
-            BuildAssetBundleOptions.None,
-            BuildTarget.StandaloneWindows64);
+        // unity only builds shaders for the graphics apis in the windows player settings, so those get swapped
+        // to ours for the build and put back after so the project isnt changed
+        var useDefault = PlayerSettings.GetUseDefaultGraphicsAPIs(Target);
+        var projectApis = PlayerSettings.GetGraphicsAPIs(Target);
+        PlayerSettings.SetUseDefaultGraphicsAPIs(Target, false);
+        PlayerSettings.SetGraphicsAPIs(Target, GraphicsApis);
+        AssetBundleManifest manifest;
+        try
+        {
+            manifest = BuildPipeline.BuildAssetBundles(Output,
+                new[] { bundle },
+                BuildAssetBundleOptions.None,
+                Target);
+        }
+        finally
+        {
+            PlayerSettings.SetGraphicsAPIs(Target, projectApis);
+            PlayerSettings.SetUseDefaultGraphicsAPIs(Target, useDefault);
+        }
+
         if (manifest == null)
             Debug.LogError("Shader bundle build failed, see the errors above");
         else

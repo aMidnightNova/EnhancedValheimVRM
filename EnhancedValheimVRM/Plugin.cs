@@ -14,7 +14,7 @@ namespace EnhancedValheimVRM
     {
         private const string PluginGuid = "com.rawrtastic.plugins.enhancedvalheimvrm";
         private const string PluginName = "EnhancedValheimVRM";
-        internal const string PluginVersion = "1.4.1";
+        internal const string PluginVersion = "1.4.2";
 
         private static EnhancedValheimVrmPlugin _instance;
         private static bool _clientInitialized, _serverInitialized;

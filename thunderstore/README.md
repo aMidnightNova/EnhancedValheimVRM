@@ -41,7 +41,7 @@ settings_Example.txt.example has everything with comments, but the short version
 - weapon lines, see the next section.
 - SittingOnChairOffset \
   seated offset: X right, Y up, Z forward. Scales with avatar height.
-- HelmetVisible, HelmetScale, HelmetOffset \
+- HelmetVisible, HelmetScale, HelmetOffset, HelmetRotation \
   vanilla helmet on or off and where it sits.
 - ChestVisible, ShouldersVisible, UtilityVisible, LegsVisible \
   show the vanilla armor on top of the vrm. off by default because it usually looks wrong.
@@ -58,6 +58,8 @@ settings_Example.txt.example has everything with comments, but the short version
   a name in front does one spring group only, SpringBoneMaxAngle=Ears,18, same names as SpringBoneImmobile.
 - InteractionDistanceScale \
   how far you can reach, small avatars might want a bit more.
+- ScaleProjectileSpawn \
+  arrows and staff shots leave from your avatars height. true by default, false shoots them from the vanilla height.
 - AllowShare \
   false means other people do not get your avatar. you still get theirs.
 
@@ -73,9 +75,10 @@ all bows on your back, tilt 15 degrees
 ```
 BowRot=<0, 0, 15>
 ```
-just one bow. put the items name in front of the number. this one wins over the plain Bow line for that bow.
+just one bow. put the items name in front of the number, works on Pos and Rot. this one wins over the plain Bow line for that bow.
 ```
 BowPos=BowDraugrFang,<0, 0.03, 0>
+BowRot=BowDraugrFang,<0, 0, 15>
 ```
 weapon while you are holding it. put Hand in the key.
 ```
@@ -83,17 +86,22 @@ SwordHandPos=<0, -0.01, 0>
 KnifeHandRot=<0, 10, 0>
 AxeHandPos=AxeBlackMetal,<0.01, 0, 0>
 ```
-rigged weapons like Skoll and Hati, the Berserkir axes and the fists ignore the lines above. each piece gets its own line, the item name then LeftHand, RightHand, LeftForeArm or RightForeArm, then Pos or Rot. Rot spins the piece where its held, Pos moves it along the hand socket like other weapons. only the Knucklechains have forearm pieces.
+rigged weapons like Skoll and Hati, the Berserkir axes and the fists ignore the lines above. each piece gets its own line, the item name then LeftHand, RightHand, LeftForeArm or RightForeArm, then Pos or Rot. Rot spins the piece where its held, Pos moves it along the hand socket like other weapons. only the Knucklechains and the Bjorn claws have forearm pieces.
 ```
 KnifeSkollAndHatiLeftHandPos=<0, 0.01, 0>
 KnifeSkollAndHatiRightHandRot=<0, 0, 15>
 FistGoldLeftForeArmRot=<0, 10, 0>
 ```
+the forge hammer isnt a player item, it only shows up while you craft at the forge. plain Tool lines wont move it, only a line with its name in front will. RightHandItemPos/Rot and WeaponScale work on it too.
+```
+ToolHandPos=aniattach_forge_hammer,<0, 0, 0>
+ToolHandRot=aniattach_forge_hammer,<0, 0, 0>
+```
 the words you can use in front of Pos/Rot/HandPos/HandRot:
 ```
 Bow Crossbow Sword Knife Club Axe Spear Polearm Staff Shield Tool Pickaxe Torch Fist
 ```
-Mace works for Club, Atgeir for Polearm, Hammer for Tool, Dagger for Knife. \
+Mace works for Club, Atgeir for Polearm, Dagger for Knife. \
 Item names are in [WEAPONS.md](WEAPONS.md), sorted by class, together with the rigged weapons that get their own lines below. \
 Turn on `/vrm settings auto on`, save the file, and the weapon moves while you look at it.
 

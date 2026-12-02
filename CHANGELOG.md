@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.4.2
+
+### new features
+
+- HelmetRotation, rotates the helmet
+- the forge hammer can be moved, rotated and scaled, ToolHandPos=aniattach_forge_hammer,<0, 0, 0>
+- ScaleProjectileSpawn, true changes the spawn height false shoots projectiles (staff, bow) from the normal height
+
+### changed
+
+- Hammer no longer works in place of Tool in weapon lines, use Tool
+
+### fixed
+
+- Bjorn claws pulled the skin off at the elbow
+- avatars without AttemptTextureFix were purple on native linux with -force-glcore
+- wrong Hammer and Sparkler names in WEAPONS.md
+- the readme now shows a named weapon line works on Rot too
+- the readme and WEAPONS.md now list the Bjorn claws forearm pieces along with the Knucklechains
+
 ## 1.4.1
 
 ### fixed

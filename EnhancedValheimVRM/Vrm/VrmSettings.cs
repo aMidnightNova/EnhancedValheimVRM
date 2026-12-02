@@ -59,6 +59,10 @@ namespace EnhancedValheimVRM
 
         public float InteractionDistanceScale = 1.0f;
 
+        // true moves where arrows and staff shots come out to match the avatars height, false leaves them at
+        // the normal height
+        public bool ScaleProjectileSpawn = true;
+
         // Which game shader the texture fix converts to: "player" (the vanilla character shader)
         // or "creature" (the animal/monster shader, the only one with an emission input).
         public string ShaderForTextureFix = "player";
@@ -112,7 +116,7 @@ namespace EnhancedValheimVRM
         //   BowPos=Draugrfang,<0, 0.03, 0>     one bow only (prefab name)
         //   KnifeHandRot=<0, 10, 0>            knives while held
         // Classes: Bow Crossbow Sword Knife Club Axe Spear Polearm Staff Shield Tool Pickaxe Torch Fist
-        // (Mace = Club, Atgeir = Polearm, Hammer = Tool). A named line replaces its class line.
+        // (Mace = Club, Atgeir = Polearm). A named line replaces its class line.
         public static readonly string[] ItemClasses =
         {
             "Bow", "Crossbow", "Sword", "Knife", "Club", "Axe", "Spear", "Polearm", "Staff", "Shield", "Tool",
@@ -122,11 +126,7 @@ namespace EnhancedValheimVRM
         private static readonly Dictionary<string, string> ClassAliases =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
-                { "Mace", "Club" },
-                { "Atgeir", "Polearm" },
-                { "Hammer", "Tool" },
-                { "Dagger", "Knife" },
-                { "Greatsword", "Sword" }
+                { "Mace", "Club" }, { "Atgeir", "Polearm" }, { "Dagger", "Knife" }, { "Greatsword", "Sword" }
             };
 
         private sealed class ItemAdjustment

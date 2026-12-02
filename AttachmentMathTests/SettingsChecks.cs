@@ -36,7 +36,7 @@ internal static class SettingsChecks
             // Per-class and per-weapon lines: class applies to every member, a named line replaces it,
             // and the lines survive the shared-settings round trip.
             File.WriteAllText(path,
-                "WeaponScale=1.1\nWeaponScale=BowDraugrFang,1.2\nBowPos=<0,0.02,0>\nBowPos=Draugrfang,<0,0.03,0>\nBowRot=(0,0,15)\nKnifeHandRot=<0,10,0>\nMacePos=<0,0,-0.01>\nRightHandItemPos=<1,0,0>\n");
+                "WeaponScale=1.1\nWeaponScale=BowDraugrFang,1.2\nBowPos=<0,0.02,0>\nBowPos=Draugrfang,<0,0.03,0>\nBowRot=(0,0,15)\nKnifeHandRot=<0,10,0>\nMacePos=<0,0,-0.01>\nRightHandItemPos=<1,0,0>\nToolHandPos=aniattach_forge_hammer,<0,0.01,0>\nToolHandRot=aniattach_forge_hammer,<0,0,20>\n");
             var weapons = new VrmSettings("Test");
             check(Math.Abs(weapons.GetWeaponScale("BowFineWood") - 1.1f) < 0.000001f,
                 "Global weapon scale did not apply");
@@ -53,6 +53,13 @@ internal static class SettingsChecks
                 "Hand line did not apply");
             check(weapons.TryGetItemAdjustment("MaceBronze", "Club", false, out var p4, out _) && p4.z == -0.01f,
                 "Mace alias did not map to Club");
+            // the forge hammer isnt a player item so it has no class. only a line with its name should move it,
+            // and that line shouldnt move any other tool
+            check(weapons.TryGetItemAdjustment("aniattach_forge_hammer", null, true, out var p6, out var r6) &&
+                p6.y == 0.01f && r6.z == 20,
+                "Named line did not apply to a prop with no item class");
+            check(!weapons.TryGetItemAdjustment("Hoe", "Tool", true, out _, out _),
+                "Forge hammer line leaked to the Tool class");
             check(!weapons.TryGetItemAdjustment("SwordIron", "Sword", false, out _, out _),
                 "Adjustment leaked to an unrelated class");
             check(weapons.RightHandItemPos.x == 1, "Slot setting parsed alongside weapon lines");
